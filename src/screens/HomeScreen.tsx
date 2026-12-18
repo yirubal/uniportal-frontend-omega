@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpenText, Brain, ChartColumn, FolderOpen, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookOpenText, Brain, ChartColumn, FolderOpen, Search, Sparkles, Target } from "lucide-react";
 import Button from "../components/ui/Button";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
@@ -117,6 +117,19 @@ export default function HomeScreen() {
             </div>
 
             <div className="app-scroll app-scroll-compact">
+                <form role="search" className="app-sheet mb-5 p-4" onSubmit={(event) => {
+                    event.preventDefault();
+                    const query = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+                    navigate(query ? `/search?q=${encodeURIComponent(query)}` : "/search");
+                }}>
+                    <label htmlFor="home-search" className="text-sm font-bold text-ink">What are you studying?</label>
+                    <div className="relative mt-3">
+                        <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint" />
+                        <input id="home-search" name="q" type="search" maxLength={120} placeholder="Search courses, resources, questions…" className="app-input" style={{ paddingInlineStart: "2.85rem", paddingInlineEnd: "3rem" }} />
+                        <button type="submit" aria-label="Search UniPortal" className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-fill text-white"><ArrowRight size={18} /></button>
+                    </div>
+                    <p className="mt-2 text-xs text-subtle">Find a course or topic across all departments.</p>
+                </form>
                 <ResumeAttemptCard />
                 <ContinueReading />
                 <div className="app-sheet p-4">

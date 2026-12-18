@@ -21,6 +21,7 @@ import SlowRequestLoader from "./components/SlowRequestLoader";
 
 // Splash, Home and the channel gate are part of the first load; every other screen is fetched on demand.
 // The document viewer in particular pulls in pdf.js and other file libraries, loaded only when a file is opened.
+const SearchScreen = lazy(() => import("./screens/SearchScreen"));
 const OnboardingScreen = lazy(() => import("./screens/OnboardingScreen"));
 const ResourcesScreen = lazy(() => import("./screens/ResourcesScreen"));
 const ResourceViewerScreen = lazy(() => import("./screens/ResourceViewerScreen"));
@@ -105,6 +106,7 @@ function AppRoutes() {
                     />
 
                     {/* Main App */}
+                    <Route path="/search" element={<ProtectedRoute><SearchScreen /></ProtectedRoute>} />
                     <Route
                         path="/home"
                         element={
