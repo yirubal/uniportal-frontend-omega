@@ -48,7 +48,11 @@ export default function SearchScreen() {
     function startPaper(paper: SearchPractice) {
         const store = useQuizStore.getState();
         store.resetAttempt();
-        store.setCourseContext(paper.course.id, paper.course.name);
+        if (paper.course) {
+            store.setCourseContext(paper.course.id, paper.course.name);
+        } else {
+            store.setCourseContext(null, null);
+        }
         if (paper.exam_type === "quiz" || paper.exam_type === "final") {
             store.setPracticeContentType(paper.exam_type === "quiz" ? "quiz" : "past_exam");
             store.setSelectedQuiz(paper.id, paper.title);
@@ -102,7 +106,7 @@ export default function SearchScreen() {
                         {visibleCount === 0 && <EmptyState title="No matches yet" description="Try a shorter phrase, a course code, or search across all departments." action={{ label: "Broaden search", onClick: () => update({ scope: null, type: "all", course: null }) }} />}
                         {data.courses.length > 0 && section("Courses", "courses", data.courses.map((course) => <ResultRow key={course.id} icon={<GraduationCap size={20} />} title={course.name} detail={`${course.code} · ${course.department_name}`} meta={`${course.resources_count} resources · ${course.practice_count} practice papers`} onClick={() => update({ course: String(course.id), q: null, type: "all" })} />))}
                         {data.resources.length > 0 && section("Resources", "resources", data.resources.map((resource) => <ResultRow key={resource.id} icon={<FileText size={20} />} title={resource.title} detail={resource.course_names.join(" · ")} meta={resource.file_extension?.toUpperCase() ?? "Study material"} locked={resource.is_locked} onClick={() => navigate(resource.is_locked ? "/subscribe" : `/resources/${resource.id}`)} />))}
-                        {data.practice.length > 0 && section("Practice & questions", "practice", data.practice.map((paper) => <ResultRow key={paper.id} icon={<BookOpenText size={20} />} title={paper.title} detail={`${paper.course.code} · ${paper.course.name}`} meta={`${paper.exam_type === "quiz" ? "Quiz" : paper.exam_type === "final" ? "Past paper" : "Timed exit exam"} · ${paper.total_questions} questions`} locked={paper.is_locked} onClick={() => openPaper(paper)} />))}
+                        {data.practice.length > 0 && section("Practice & questions", "practice", data.practice.map((paper) => <ResultRow key={paper.id} icon={<BookOpenText size={20} />} title={paper.title} detail={paper.course ? `${paper.course.code} · ${paper.course.name}` : "Department-level exam"} meta={`${paper.exam_type === "quiz" ? "Quiz" : paper.exam_type === "final" ? "Past paper" : "Timed exit exam"} · ${paper.total_questions} questions`} locked={paper.is_locked} onClick={() => openPaper(paper)} />))}
                         {type !== "all" && (page > 1 || data.has_more) && <div className="flex items-center justify-between gap-3"><Button variant="ghost" disabled={page <= 1} onClick={() => update({ page: String(page - 1) })}>Previous</Button><span className="text-sm text-subtle">Page {page}</span><Button variant="ghost" disabled={!data.has_more} onClick={() => update({ page: String(page + 1) })}>Next</Button></div>}
                     </>}
             </div>

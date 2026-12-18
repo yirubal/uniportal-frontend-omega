@@ -370,3 +370,9 @@ This file is the durable handoff for future Codex sessions working in this repos
 - `src/api/search.ts` defines the new `GET /api/search/` contract. Development mocks are in `src/api/searchMocks.ts`; the real endpoint does not exist in this repository and must be implemented in the separate backend.
 - Detailed backend handoff: `docs/SEARCH_BACKEND.md` (parameters, response JSON, ranking, permissions, indexing and acceptance checks).
 - Verified with mobile Chromium: Home query submission, course/resource/quiz navigation, Premium route, unfinished-attempt confirmation, topic/typo matching, exact numeric codes and no horizontal overflow. Typecheck, changed-file lint and production build pass. Full lint reports four existing set-state-in-effect errors in DocumentViewerScreen, ExamSchedule, PerformanceScreen and SimulationScreen.
+
+### 2026-12-19 (department-level exit exam search)
+
+- Search practice results accept `course: null` for department-level exit exams. Results show “Department-level exam”; opening one clears previous course context and continues to `/simulate/:id` with unfinished-attempt confirmation preserved.
+- Updated the backend handoff to document nullable practice courses and course-filter behavior.
+- Typecheck and lint of changed source files pass. Browser regression checks cover null-course rendering, simulation navigation, clearing old course context, unfinished-attempt confirmation and regular course quizzes.

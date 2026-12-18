@@ -20,7 +20,7 @@ export interface SearchResource {
 export interface SearchPractice {
     id: number;
     title: string;
-    course: { id: number; name: string; code: string };
+    course: { id: number; name: string; code: string } | null;
     exam_type: "quiz" | "final" | "exit" | "exit_real" | "exit_model";
     total_questions: number;
     is_locked: boolean;

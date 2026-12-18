@@ -95,7 +95,8 @@ Rules:
 6. Course counts describe distinct published resource records and distinct practice papers. A shared resource may belong to several courses; show all of its course names but return that resource once per search result set.
 7. Course IDs identify canonical courses, not department/course-offering mapping IDs. Do not duplicate courses for regular, extension and distance offerings. When shared between departments, `department_name` can be a readable joined label of the associated departments.
 8. `exam_type` must be one of `quiz`, `final`, `exit`, `exit_real`, `exit_model`, matching the existing exam API. Counts and IDs must reference papers actually available through the existing APIs.
-9. `file_extension` is a string without a leading dot, or null when unknown. Never invent file metadata.
+9. A practice result’s `course` is nullable. Department-level exit exams return `course: null`; the frontend labels them “Department-level exam” and clears previous course context before opening the simulation. Include them in unrestricted and matching department searches, but exclude them when `course_id` is supplied. Regular course quizzes continue to return a course object.
+10. `file_extension` is a string without a leading dot, or null when unknown. Never invent file metadata.
 
 ## Matching and relevance
 
