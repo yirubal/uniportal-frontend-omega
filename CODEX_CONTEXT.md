@@ -361,3 +361,18 @@ This file is the durable handoff for future Codex sessions working in this repos
   - confirm the resource library card spacing/alignment now feels stable on-device; this was the main iterative UI area at the end of the session
   - keep pushing toward Telegram Mini App-native feel rather than browser-style card/list patterns
   - if further practice work is requested, keep the hub split and avoid collapsing setup and attempt back into one screen
+
+### 2026-12-18 (Home search)
+
+- Created local `dev` from the clean `main` checkout with user approval; no push or deployment.
+- Added a Home search form and protected `/search` page: grouped courses/resources/practice, course browsing, department scope, debounce/cancellation, URL state, category pagination, empty/error/retry states and Premium routing.
+- Question/topic discovery returns parent practice papers without showing answers. Starting a paper confirms before replacing an unfinished attempt.
+- `src/api/search.ts` defines the new `GET /api/search/` contract. Development mocks are in `src/api/searchMocks.ts`; the real endpoint does not exist in this repository and must be implemented in the separate backend.
+- Detailed backend handoff: `docs/SEARCH_BACKEND.md` (parameters, response JSON, ranking, permissions, indexing and acceptance checks).
+- Verified with mobile Chromium: Home query submission, course/resource/quiz navigation, Premium route, unfinished-attempt confirmation, topic/typo matching, exact numeric codes and no horizontal overflow. Typecheck, changed-file lint and production build pass. Full lint reports four existing set-state-in-effect errors in DocumentViewerScreen, ExamSchedule, PerformanceScreen and SimulationScreen.
+
+### 2026-12-19 (department-level exit exam search)
+
+- Search practice results accept `course: null` for department-level exit exams. Results show “Department-level exam”; opening one clears previous course context and continues to `/simulate/:id` with unfinished-attempt confirmation preserved.
+- Updated the backend handoff to document nullable practice courses and course-filter behavior.
+- Typecheck and lint of changed source files pass. Browser regression checks cover null-course rendering, simulation navigation, clearing old course context, unfinished-attempt confirmation and regular course quizzes.

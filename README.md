@@ -196,5 +196,7 @@ src/
 
 ## Further docs
 
+- `docs/SEARCH_BACKEND.md`: backend contract and integration guide for Home search (`/api/search/`); the local preview supports mock search before the backend endpoint is implemented.
+
 - `CODEX_CONTEXT.md`: dated log of decisions and backend-contract changes. This is the most up-to-date description of the code.
 - `PROJECT.md`, `PHASE2_SCREENS.md`: the original product brief and screen specs. Treat them as background only; parts are out of date.
